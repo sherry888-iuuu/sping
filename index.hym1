@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵感集 - 你的审美积累空间</title>
+    <style>
+        :root {
+            --primary: #ff6b8b;
+            --primary-light: #ffeef2;
+            --secondary: #4a90e2;
+            --gray-light: #f8f9fa;
+            --gray: #e9ecef;
+            --gray-dark: #6c757d;
+            --text: #333;
+            --white: #fff;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #ff5577;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* 分类栏 */
+        .category-bar {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .category-title {
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-right: 0.5rem;
+        }
+
+        .category-tag {
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            background: var(--gray-light);
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .category-tag:hover, .category-tag.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .category-tag.active {
+            font-weight: 600;
+        }
+
+        .add-category {
+            margin-left: auto;
+        }
+
+        /* 图库网格 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .card-footer {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-category {
+            font-size: 0.85rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .card-action-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray-dark);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .card-action-btn:hover {
+            color: var(--primary);
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 6rem 2rem;
+            color: var(--gray-dark);
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            margin-bottom: 2rem;
+            color: var(--gray-dark);
+        }
+
+        /* 编辑器模态框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-dark);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .editor-controls {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .editor-preview {
+            flex: 2;
+            min-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+        }
+
+        .control-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .control-group h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        .control-item {
+            margin-bottom: 1rem;
+        }
+
+        .control-item label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+
+        .control-item input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--gray);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .control-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .control-item select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray);
+            background: var(--white);
+            font-size: 0.9rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* 上传模态框 */
+        .upload-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 2rem;
+        }
+
+        .upload-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray);
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .category-bar {
+                padding: 0.8rem 1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .card-img {
+                height: 150px;
+            }
+
+            .modal-body {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .editor-controls, .editor-preview {
+                min-width: 100%;
+            }
+        }
+
+        /* 隐藏的文件输入 */
+        #file-upload, #editor-file-upload {
+            display: none;
+        }
+
+        /* 字体图标（使用Font Awesome） */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-palette"></i>
+            <span>灵感集</span>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-outline" id="upload-btn">
+                <i class="fas fa-upload"></i>
+                上传灵感
+            </button>
+            <button class="btn btn-primary" id="create-category-btn">
+                <i class="fas fa-folder-plus"></i>
+                新建分类
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 分类栏 -->
+        <div class="category-bar">
+            <span class="category-title">分类：</span>
+            <div class="category-tag active" data-category="all">全部</div>
+            <div class="category-tags" id="category-tags">
+                <!-- 分类标签会动态生成 -->
+            </div>
+        </div>
+
+        <!-- 图库网格 -->
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- 空状态 -->
+            <div class="empty-state" id="empty-state">
+                <i class="fas fa-image"></i>
+                <h2>还没有收藏任何灵感</h2>
+                <p>上传你的第一张审美图片，开始积累灵感吧</p>
+                <button class="btn btn-primary" id="empty-upload-btn">
+                    <i class="fas fa-upload"></i>
+                    立即上传
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 上传模态框 -->
+    <div class="upload-modal" id="upload-modal">
+        <div class="upload-content">
+            <h2 style="margin-bottom: 1.5rem;">上传审美图片</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="file-upload" accept="image/*">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>点击或拖拽图片到此处上传</p>
+                <small>支持 JPG、PNG、WebP 格式</small>
+            </div>
+            <div class="form-group">
+                <label for="image-title">图片名称</label>
+                <input type="text" id="image-title" placeholder="给图片起个名字">
+            </div>
+            <div class="form-group">
+                <label for="image-category">选择分类</label>
+                <select id="image-category">
+                    <option value="">新建分类...</option>
+                    <!-- 分类选项会动态生成 -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="new-category">自定义分类</label>
+                <input type="text" id="new-category" placeholder="输入新分类名称">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" id="cancel-upload">取消</button>
+                <button class="btn btn-primary" id="confirm-upload">确认上传</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新建分类模态框 -->
+    <div class="upload-modal" id="category-modal">
+        <div class="upload-content">
+            <h2 style="margin-bottom: 1.5rem;">新建分类</h2>
+            <div class="form-group">
+                <label for="category-name">分类名称</label>
+                <input type="text" id="category-name" placeholder="例如：极简风、复古、日系">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" id="cancel-category">取消</button>
+                <button class="btn btn-primary" id="confirm-category">创建分类</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑器模态框 -->
+    <div class="modal" id="editor-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>图片编辑器</h2>
+                <button class="modal-close" id="editor-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-controls">
+                    <div class="control-group">
+                        <h3>基础调整</h3>
+                        <div class="control-item">
+                            <label for="brightness">亮度 <span id="brightness-value">100%</span></label>
+                            <input type="range" id="brightness" min="0" max="200" value="100">
+                        </div>
+                        <div class="control-item">
+                            <label for="contrast">对比度 <span id="contrast-value">100%</span></label>
+                            <input type="range" id="contrast" min="0" max="200" value="100">
+                        </div>
+                        <div class="control-item">
+                            <label for="saturation">饱和度 <span id="saturation-value">100%</span></label>
+                            <input type="range" id="saturation" min="0" max="200" value="100">
+                        </div>
+                        <div class="control-item">
+                            <label for="opacity">透明度 <span id="opacity-value">100%</span></label>
+                            <input type="range" id="opacity" min="0" max="100" value="100">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>滤镜效果</h3>
+                        <div class="control-item">
+                            <label for="filter-style">选择风格</label>
+                            <select id="filter-style">
+                                <option value="none">无滤镜</option>
+                                <option value="grayscale(100%)">黑白</option>
+                                <option value="sepia(80%)">复古</option>
+                                <option value="hue-rotate(180deg)">反色</option>
+                                <option value="brightness(120%) contrast(110%) saturation(120%)">清新</option>
+                                <option value="brightness(80%) contrast(120%) saturation(80%)">电影感</option>
+                                <option value="sepia(20%) brightness(90%) contrast(110%)">胶片风</option>
+                                <option value="hue-rotate(10deg) saturate(110%) brightness(105%)">莫兰迪</option>
+                                <option value="brightness(110%) contrast(105%) saturate(115%)">INS风</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>裁剪比例</h3>
+                        <div class="control-item">
+                            <label for="aspect-ratio">比例选择</label>
+                            <select id="aspect-ratio">
+                                <option value="free">自由裁剪</option>
+                                <option value="1:1">正方形 (1:1)</option>
+                                <option value="4:3">标准 (4:3)</option>
+                                <option value="16:9">宽屏 (16:9)</option>
+                                <option value="9:16">竖屏 (9:16)</option>
+                                <option value="3:4">竖版标准 (3:4)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <button class="btn btn-outline" id="reset-editor" style="width: 100%;">
+                            <i class="fas fa-redo"></i>
+                            重置所有效果
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-preview">
+                    <img src="" alt="预览图片" class="preview-img" id="preview-img">
+                    <button class="btn btn-outline" id="change-editor-img">
+                        <i class="fas fa-exchange-alt"></i>
+                        更换图片
+                    </button>
+                    <input type="file" id="editor-file-upload" accept="image/*">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-editor">取消</button>
+                <button class="btn btn-primary" id="save-editor-img">
+                    <i class="fas fa-save"></i>
+                    保存编辑
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局数据
+        let imageLibrary = JSON.parse(localStorage.getItem('inspirationImages')) || [];
+        let categories = JSON.parse(localStorage.getItem('inspirationCategories')) || ['极简', '复古', '日系', '赛博朋克', '莫兰迪'];
+        let currentEditingImage = null;
+        let originalImageSrc = '';
+
+        // DOM元素
+        const uploadBtn = document.getElementById('upload-btn');
+        const emptyUploadBtn = document.getElementById('empty-upload-btn');
+        const uploadModal = document.getElementById('upload-modal');
+        const uploadArea = document.getElementById('upload-area');
+        const fileUpload = document.getElementById('file-upload');
+        const cancelUpload = document.getElementById('cancel-upload');
+        const confirmUpload = document.getElementById('confirm-upload');
+        const imageTitle = document.getElementById('image-title');
+        const imageCategory = document.getElementById('image-category');
+        const newCategory = document.getElementById('new-category');
+        const createCategoryBtn = document.getElementById('create-category-btn');
+        const categoryModal = document.getElementById('category-modal');
+        const categoryName = document.getElementById('category-name');
+        const cancelCategory = document.getElementById('cancel-category');
+        const confirmCategory = document.getElementById('confirm-category');
+        const categoryTags = document.getElementById('category-tags');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const emptyState = document.getElementById('empty-state');
+        const editorModal = document.getElementById('editor-modal');
+        const editorClose = document.getElementById('editor-close');
+        const previewImg = document.getElementById('preview-img');
+        const brightness = document.getElementById('brightness');
+        const brightnessValue = document.getElementById('brightness-value');
+        const contrast = document.getElementById('contrast');
+        const contrastValue = document.getElementById('contrast-value');
+        const saturation = document.getElementById('saturation');
+        const saturationValue = document.getElementById('saturation-value');
+        const opacity = document.getElementById('opacity');
+        const opacityValue = document.getElementById('opacity-value');
+        const filterStyle = document.getElementById('filter-style');
+        const resetEditor = document.getElementById('reset-editor');
+        const cancelEditor = document.getElementById('cancel-editor');
+        const saveEditorImg = document.getElementById('save-editor-img');
+        const changeEditorImg = document.getElementById('change-editor-img');
+        const editorFileUpload = document.getElementById('editor-file-upload');
+
+        // 初始化
+        init();
+
+        // 事件监听
+        // 上传按钮
+        uploadBtn.addEventListener('click', () => openUploadModal());
+        emptyUploadBtn.addEventListener('click', () => openUploadModal());
+        uploadArea.addEventListener('click', () => fileUpload.click());
+        fileUpload.addEventListener('change', handleFileUpload);
+        cancelUpload.addEventListener('click', () => closeUploadModal());
+        confirmUpload.addEventListener('click', confirmImageUpload);
+
+        // 拖放上传
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--primary)';
+            uploadArea.style.background = 'var(--primary-light)';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = 'var(--gray)';
+            uploadArea.style.background = 'transparent';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--gray)';
+            uploadArea.style.background = 'transparent';
+            
+            if (e.dataTransfer.files.length) {
+                fileUpload.files = e.dataTransfer.files;
+                handleFileUpload({ target: { files: e.dataTransfer.files } });
+            }
+        });
+
+        // 分类相关
+        createCategoryBtn.addEventListener('click', () => openCategoryModal());
+        cancelCategory.addEventListener('click', () => closeCategoryModal());
+        confirmCategory.addEventListener('click', createNewCategory);
+
+        // 编辑器相关
+        editorClose.addEventListener('click', () => closeEditorModal());
+        cancelEditor.addEventListener('click', () => closeEditorModal());
+        resetEditor.addEventListener('click', resetEditorSettings);
+        saveEditorImg.addEventListener('click', saveEditedImage);
+        changeEditorImg.addEventListener('click', () => editorFileUpload.click());
+        editorFileUpload.addEventListener('change', handleEditorFileUpload);
+
+        // 滑块实时更新
+        brightness.addEventListener('input', () => {
+            brightnessValue.textContent = `${brightness.value}%`;
+            updateImageStyle();
+        });
+
+        contrast.addEventListener('input', () => {
+            contrastValue.textContent = `${contrast.value}%`;
+            updateImageStyle();
+        });
+
+        saturation.addEventListener('input', () => {
+            saturationValue.textContent = `${saturation.value}%`;
+            updateImageStyle();
+        });
+
+        opacity.addEventListener('input', () => {
+            opacityValue.textContent = `${opacity.value}%`;
+            updateImageStyle();
+        });
+
+        filterStyle.addEventListener('change', updateImageStyle);
+
+        // 核心函数
+        function init() {
+            // 渲染分类
+            renderCategories();
+            // 渲染图库
+            renderGallery();
+        }
+
+        // 渲染分类标签
+        function renderCategories() {
+            // 清空现有标签
+            categoryTags.innerHTML = '';
+            // 清空分类下拉框
+            imageCategory.innerHTML = '<option value="">新建分类...</option>';
+
+            // 添加分类标签
+            categories.forEach(category => {
+                // 分类栏标签
+                const tag = document.createElement('div');
+                tag.className = 'category-tag';
+                tag.dataset.category = category;
+                tag.textContent = category;
+                tag.addEventListener('click', () => {
+                    // 切换激活状态
+                    document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    // 筛选图片
+                    filterImages(category);
+                });
+                categoryTags.appendChild(tag);
+
+                // 下拉框选项
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                imageCategory.appendChild(option);
+            });
+
+            // 全部标签点击事件
+            document.querySelector('.category-tag[data-category="all"]').addEventListener('click', () => {
+                document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+                document.querySelector('.category-tag[data-category="all"]').classList.add('active');
+                filterImages('all');
+            });
+        }
+
+        // 渲染图库
+        function renderGallery() {
+            if (imageLibrary.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            galleryGrid.innerHTML = '';
+
+            imageLibrary.forEach((image, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.category = image.category;
+
+                card.innerHTML = `
+                    <img src="${image.src}" alt="${image.title}" class="card-img" data-index="${index}">
+                    <div class="card-footer">
+                        <div class="card-category">${image.category}</div>
+                        <div class="card-actions">
+                            <button class="card-action-btn edit-btn" data-index="${index}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="card-action-btn delete-btn" data-index="${index}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // 点击图片编辑
+                card.querySelector('.card-img').addEventListener('click', () => {
+                    openEditorModal(index);
+                });
+
+                // 编辑按钮
+                card.querySelector('.edit-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditorModal(index);
+                });
+
+                // 删除按钮
+                card.querySelector('.delete-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (confirm(`确定要删除「${image.title}」吗？`)) {
+                        imageLibrary.splice(index, 1);
+                        localStorage.setItem('inspirationImages', JSON.stringify(imageLibrary));
+                        renderGallery();
+                    }
+                });
+
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        // 打开上传模态框
+        function openUploadModal() {
+            uploadModal.style.display = 'flex';
+            // 重置表单
+            imageTitle.value = '';
+            newCategory.value = '';
+            fileUpload.value = '';
+        }
+
+        // 关闭上传模态框
+        function closeUploadModal() {
+            uploadModal.style.display = 'none';
+        }
+
+        // 处理文件上传
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // 自动填充标题
+            imageTitle.value = file.name.split('.')[0];
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                // 预览图（可选，这里简化处理）
+                window.uploadedImageSrc = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 确认上传
+        function confirmImageUpload() {
+            if (!window.uploadedImageSrc) {
+                alert('请先选择要上传的图片');
+                return;
+            }
+
+            const title = imageTitle.value.trim() || '未命名图片';
+            let category = imageCategory.value.trim();
+
+            // 如果选择新建分类，使用自定义分类名
+            if (!category && newCategory.value.trim()) {
+                category = newCategory.value.trim();
+                // 添加到分类列表
+                if (!categories.includes(category)) {
+                    categories.push(category);
+                    localStorage.setItem('inspirationCategories', JSON.stringify(categories));
+                    renderCategories();
+                }
+            }
+
+            if (!category) {
+                alert('请选择或创建一个分类');
+                return;
+            }
+
+            // 添加到图库
+            const newImage = {
+                title: title,
+                src: window.uploadedImageSrc,
+                category: category,
+                createTime: new Date().toLocaleString()
+            };
+
+            imageLibrary.push(newImage);
+            localStorage.setItem('inspirationImages', JSON.stringify(imageLibrary));
+            
+            // 刷新视图
+            renderGallery();
+            closeUploadModal();
+            
+            alert('上传成功！');
+        }
+
+        // 打开分类模态框
+        function openCategoryModal() {
+            categoryModal.style.display = 'flex';
+            categoryName.value = '';
+        }
+
+        // 关闭分类模态框
+        function closeCategoryModal() {
+            categoryModal.style.display = 'none';
+        }
+
+        // 创建新分类
+        function createNewCategory() {
+            const name = categoryName.value.trim();
+            if (!name) {
+                alert('请输入分类名称');
+                return;
+            }
+
+            if (categories.includes(name)) {
+                alert('该分类已存在');
+                return;
+            }
+
+            categories.push(name);
+            localStorage.setItem('inspirationCategories', JSON.stringify(categories));
+            renderCategories();
+            closeCategoryModal();
+            
+            alert(`分类「${name}」创建成功！`);
+        }
+
+        // 打开编辑器模态框
+        function openEditorModal(index) {
+            editorModal.style.display = 'flex';
+            currentEditingImage = index;
+            
+            if (index !== null && index !== undefined) {
+                const image = imageLibrary[index];
+                previewImg.src = image.src;
+                originalImageSrc = image.src;
+            }
+
+            resetEditorSettings();
+        }
+
+        // 关闭编辑器模态框
+        function closeEditorModal() {
+            editorModal.style.display = 'none';
+            currentEditingImage = null;
+            originalImageSrc = '';
+        }
+
+        // 处理编辑器文件上传
+        function handleEditorFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                previewImg.src = event.target.result;
+                originalImageSrc = event.target.result;
+                resetEditorSettings();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 重置编辑器设置
+        function resetEditorSettings() {
+            brightness.value = 100;
+            brightnessValue.textContent = '100%';
+            contrast.value = 100;
+            contrastValue.textContent = '100%';
+            saturation.value = 100;
+            saturationValue.textContent = '100%';
+            opacity.value = 100;
+            opacityValue.textContent = '100%';
+            filterStyle.value = 'none';
+            
+            previewImg.style.filter = 'none';
+            previewImg.style.opacity = '1';
+        }
+
+        // 更新图片样式
+        function updateImageStyle() {
+            if (!previewImg.src) return;
+
+            const brightnessVal = brightness.value;
+            const contrastVal = contrast.value;
+            const saturationVal = saturation.value;
+            const opacityVal = opacity.value / 100;
+            const filterVal = filterStyle.value;
+
+            // 组合滤镜
+            const filter = `
+                brightness(${brightnessVal}%) 
+                contrast(${contrastVal}%) 
+                saturate(${saturationVal}%) 
+                ${filterVal !== 'none' ? filterVal : ''}
+            `;
+
+            previewImg.style.filter = filter;
+            previewImg.style.opacity = opacityVal;
+        }
+
+        // 保存编辑后的图片
+        function saveEditedImage() {
+            if (!previewImg.src) {
+                alert('请先选择要编辑的图片');
+                return;
+            }
+
+            // 创建canvas保存编辑后的图片
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // 设置canvas尺寸
+            canvas.width = previewImg.naturalWidth;
+            canvas.height = previewImg.naturalHeight;
+
+            // 应用滤镜
+            ctx.filter = previewImg.style.filter;
+            ctx.globalAlpha = previewImg.style.opacity;
+            ctx.drawImage(previewImg, 0, 0);
+
+            // 转换为dataURL
+            const editedSrc = canvas.toDataURL('image/png', 0.95);
+
+            if (currentEditingImage !== null && currentEditingImage !== undefined) {
+                // 更新现有图片
+                imageLibrary[currentEditingImage].src = editedSrc;
+            } else {
+                // 新增图片
+                const category = prompt('请选择该图片的分类：', categories[0] || '未分类');
+                if (!category) return;
+
+                // 如果分类不存在，创建新分类
+                if (!categories.includes(category)) {
+                    categories.push(category);
+                    localStorage.setItem('inspirationCategories', JSON.stringify(categories));
+                    renderCategories();
+                }
+
+                imageLibrary.push({
+                    title: '编辑后的图片',
+                    src: editedSrc,
+                    category: category,
+                    createTime: new Date().toLocaleString()
+                });
+            }
+
+            // 保存到本地存储
+            localStorage.setItem('inspirationImages', JSON.stringify(imageLibrary));
+            
+            // 刷新视图
+            renderGallery();
+            closeEditorModal();
+            
+            alert('图片编辑并保存成功！');
+        }
+
+        // 筛选图片
+        function filterImages(category) {
+            const cards = document.querySelectorAll('.card');
+            
+            if (category === 'all') {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+
+            cards.forEach(card => {
+                if (card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
